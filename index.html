@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>水果英文小教室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Microsoft JhengHei"', '"PingFang TC"', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 基礎字型與明亮柔和背景設定 */
+    html, body {
+      font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(150deg, #fffbeb 0%, #fef3c7 45%, #dcfce7 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* 教材主卡片視覺層次 */
+    .classroom-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #fde68a;
+      box-shadow: 0 20px 44px -14px rgba(180, 83, 9, 0.16), 0 4px 14px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    /* 主要按鈕：高對比、大點擊區、立體觸感與防誤觸間距 */
+    .btn-primary {
+      min-height: 56px;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 5px 0 #047857, 0 10px 18px -4px rgba(5, 150, 105, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow: 0 7px 0 #047857, 0 12px 22px -4px rgba(5, 150, 105, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #047857;
+    }
+
+    .btn-secondary {
+      min-height: 56px;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      box-shadow: 0 5px 0 #b45309, 0 10px 18px -4px rgba(217, 119, 6, 0.3);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow: 0 7px 0 #b45309, 0 12px 22px -4px rgba(217, 119, 6, 0.36);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 3px;
+    }
+
+    /* 柔和的水果裝飾動態 */
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .fruit-float {
+      animation: floatSoft 3.4s ease-in-out infinite;
+    }
+
+    .fruit-float-delayed {
+      animation: floatSoft 3.8s ease-in-out 0.9s infinite;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center px-4 py-6 sm:px-6 sm:py-10 text-slate-800">
+  <!-- 教材首頁主容器 -->
+  <main
+    aria-labelledby="pageTitle"
+    class="classroom-card w-full max-w-2xl rounded-3xl px-5 py-7 sm:px-9 sm:py-10 relative overflow-hidden"
+  >
+    <!-- 頂部活潑水果裝飾列（不干擾主要文字與按鈕） -->
+    <div class="flex items-center justify-center gap-3 sm:gap-5 mb-5" aria-hidden="true">
+      <span class="fruit-float inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rose-50 border border-rose-200 text-2xl sm:text-3xl shadow-sm">
+        🍎
+      </span>
+      <span class="fruit-float-delayed inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 border border-amber-200 text-2xl sm:text-3xl shadow-sm">
+        🍊
+      </span>
+      <span class="fruit-float inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-yellow-50 border border-yellow-200 text-2xl sm:text-3xl shadow-sm">
+        🍌
+      </span>
+      <span class="fruit-float-delayed inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-pink-50 border border-pink-200 text-2xl sm:text-3xl shadow-sm">
+        🍓
+      </span>
+    </div>
+
+    <!-- 教材徽章、主標題與活動介紹 -->
+    <div class="text-center">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-sm sm:text-base font-bold mb-3">
+        <span>國小英文互動教材</span>
+      </div>
+
+      <h1
+        id="pageTitle"
+        class="text-3xl sm:text-5xl font-black tracking-wide text-amber-950 leading-tight mb-4"
+      >
+        水果英文小教室
+      </h1>
+
+      <p class="max-w-xl mx-auto text-base sm:text-xl font-bold text-slate-700 leading-relaxed mb-7 sm:mb-8">
+        跟著可愛的水果一起認識英文單字，在 60 秒內完成 10 題串字挑戰吧！
+      </p>
+    </div>
+
+    <!-- 學習重點小提示卡（清晰、簡潔、易讀） -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7 sm:mb-8 text-center">
+      <div class="rounded-2xl bg-amber-50/90 border border-amber-200 px-3 py-3">
+        <div class="text-xl mb-1" aria-hidden="true">⏱️</div>
+        <div class="text-sm sm:text-base font-bold text-amber-950">限時 60 秒</div>
+        <div class="text-xs sm:text-sm text-slate-600 mt-0.5">把握時間作答</div>
+      </div>
+      <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 px-3 py-3">
+        <div class="text-xl mb-1" aria-hidden="true">🔤</div>
+        <div class="text-sm sm:text-base font-bold text-emerald-950">共 10 題串字</div>
+        <div class="text-xs sm:text-sm text-slate-600 mt-0.5">選出正確字母</div>
+      </div>
+      <div class="rounded-2xl bg-sky-50/90 border border-sky-200 px-3 py-3">
+        <div class="text-xl mb-1" aria-hidden="true">📖</div>
+        <div class="text-sm sm:text-base font-bold text-sky-950">查閱英文詞典</div>
+        <div class="text-xs sm:text-sm text-slate-600 mt-0.5">延伸認識單字</div>
+      </div>
+    </div>
+
+    <!-- 兩個主要操作按鈕：手機垂直堆疊、寬度充足、間距明確防誤觸 -->
+    <nav aria-label="主要學習行動" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 sm:gap-5">
+      <a
+        id="startActivityBtn"
+        href="activity.html"
+        class="btn-primary w-full sm:flex-1 rounded-2xl px-6 py-4 text-white font-bold text-lg sm:text-xl tracking-wide flex items-center justify-center gap-2.5 no-underline"
+      >
+        <span class="text-xl sm:text-2xl" aria-hidden="true">▶</span>
+        <span>開始活動</span>
+      </a>
+
+      <a
+        id="extendedLearningBtn"
+        href="https://dictionary.cambridge.org/dictionary/english/orange"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary w-full sm:flex-1 rounded-2xl px-6 py-4 text-amber-950 font-bold text-lg sm:text-xl tracking-wide flex items-center justify-center gap-2.5 no-underline"
+      >
+        <span class="text-xl sm:text-2xl" aria-hidden="true">📚</span>
+        <span>延伸學習</span>
+      </a>
+    </nav>
+
+    <!-- 底部提示文字 -->
+    <p id="statusHint" class="mt-6 text-center text-xs sm:text-sm font-bold text-slate-500">
+      點按「開始活動」進入水果串字挑戰，或點按「延伸學習」開啟劍橋英文詞典查詢 orange。
+    </p>
+  </main>
+
+  <script>
+    // 確保頁面互動順暢並提供友善的狀態回饋
+    (function () {
+      const startBtn = document.getElementById('startActivityBtn');
+      const learnBtn = document.getElementById('extendedLearningBtn');
+      const statusHint = document.getElementById('statusHint');
+
+      if (startBtn && statusHint) {
+        startBtn.addEventListener('click', function () {
+          statusHint.textContent = '正在前往水果串字活動...';
+        });
+      }
+
+      if (learnBtn && statusHint) {
+        learnBtn.addEventListener('click', function () {
+          statusHint.textContent = '已為你開啟延伸學習頁面（orange 英文詞典）。';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
